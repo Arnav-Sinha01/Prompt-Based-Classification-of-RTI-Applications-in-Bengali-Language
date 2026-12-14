@@ -17,7 +17,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Input Files
 TRANS_FILE = os.path.join(BASE_DIR, "eng_to_ben_trans_qa_dataset.csv")
-RTI_FILE = os.path.join(BASE_DIR, "synthetic_rti_data.csv")
+RTI_FILE = os.path.join(BASE_DIR, "..", "data", "v1_synthetic_rti_data.csv")
 
 # Output Folder (Where the trained brain will be saved)
 MODEL_OUTPUT_DIR = os.path.join(BASE_DIR, "rti_model_final")

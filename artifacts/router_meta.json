@@ -1,0 +1,39 @@
+{
+  "model": "e5_hybrid",
+  "version": "2.0.0",
+  "encoder": "intfloat/multilingual-e5-small",
+  "augment": true,
+  "C": 4.0,
+  "weights": {
+    "en": 0.7,
+    "bn": 0.5
+  },
+  "val_f1_en": 0.699891774891775,
+  "val_f1_bn": 0.6333333333333333,
+  "val_macro_f1": 0.6666125541125542,
+  "threshold": 0.2,
+  "val_auto_routed_at_threshold": 0.4,
+  "test": {
+    "heldout_en": {
+      "n": 160,
+      "accuracy": 0.575,
+      "macro_f1": 0.5603397377476325,
+      "top3_accuracy": 0.83125,
+      "ms_per_query": 6.34
+    },
+    "handwritten_en": {
+      "n": 40,
+      "accuracy": 0.8,
+      "macro_f1": 0.795,
+      "top3_accuracy": 0.9,
+      "ms_per_query": 6.16
+    },
+    "handwritten_bn": {
+      "n": 60,
+      "accuracy": 0.7166666666666667,
+      "macro_f1": 0.7038690476190477,
+      "top3_accuracy": 0.8166666666666667,
+      "ms_per_query": 5.67
+    }
+  }
+}

@@ -1,0 +1,2 @@
+-r requirements-base.txt
+sentence-transformers>=3.0   # pulls in PyTorch; CPU wheels are enough

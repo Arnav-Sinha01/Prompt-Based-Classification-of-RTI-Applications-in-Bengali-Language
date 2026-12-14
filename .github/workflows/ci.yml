@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Lint + tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - name: Pytest (fake encoder, no model download)
+        run: pytest --cov --cov-report=term-missing
+
+  docker:
+    name: Container routes a real Bengali query
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t rti-router:ci .
+      - name: End-to-end smoke test
+        run: |
+          docker run -d --name api -p 127.0.0.1:8000:8000 rti-router:ci
+          for i in $(seq 1 90); do
+            curl -sf http://127.0.0.1:8000/health | grep -q '"model_loaded":true' && break; sleep 2
+          done
+          curl -sf http://127.0.0.1:8000/health
+          curl -sf -X POST http://127.0.0.1:8000/v1/route -H 'content-type: application/json' \
+            -d '{"text": "বাতিল করা ট্রেনের টিকিটের টাকা এখনও ফেরত পাইনি।"}' | tee out.json
+          python3 -c "import json; d=json.load(open('out.json')); assert d['language']=='bn' and d['label']=='railways', d"
+          docker rm -f api

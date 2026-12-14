@@ -1,0 +1,11 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+legacy/rti_model_final/
+legacy/eng_to_ben_trans_qa_dataset.csv
+.streamlit/

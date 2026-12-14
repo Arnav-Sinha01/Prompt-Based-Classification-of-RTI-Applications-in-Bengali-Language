@@ -10,8 +10,8 @@ import os
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Define exact paths relative to this script
-INPUT_CSV = os.path.join(BASE_DIR, "datafile.csv")
-OUTPUT_CSV = os.path.join(BASE_DIR, "synthetic_rti_data.csv")
+INPUT_CSV = os.path.join(BASE_DIR, "..", "data", "datafile.csv")
+OUTPUT_CSV = os.path.join(BASE_DIR, "..", "data", "v1_synthetic_rti_data.csv")
 
 # ==========================================
 # 1. SMART KEYWORD MAPPING
@@ -91,7 +91,7 @@ def generate_synthetic_data():
     
     print(f"\n🎉 SUCCESS! Generated {len(out_df)} queries.")
     print(f"💾 Saved to: {OUTPUT_CSV}")
-    print(f"👉 You can now run 'streamlit run rti_project.py' and click 'Retrain Model'")
+    print(f"👉 You can now run 'python train_mt5.py' and click 'Retrain Model'")
 
 if __name__ == "__main__":
     generate_synthetic_data()

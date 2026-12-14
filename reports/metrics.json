@@ -1,0 +1,740 @@
+{
+  "version": "2.0.0",
+  "encoder": "intfloat/multilingual-e5-small",
+  "train_size": 1440,
+  "selection": {
+    "fit_size": 900,
+    "val_size": {
+      "en": 60,
+      "bn": 20
+    },
+    "grid": [
+      {
+        "model": "tfidf_logreg",
+        "augment": false,
+        "val_f1_en": 0.29416666666666663,
+        "val_f1_bn": 0.0,
+        "val_macro_f1": 0.14708333333333332
+      },
+      {
+        "model": "e5_logreg",
+        "augment": false,
+        "C": 1.0,
+        "val_f1_en": 0.5967965367965368,
+        "val_f1_bn": 0.5666666666666667,
+        "val_macro_f1": 0.5817316017316017
+      },
+      {
+        "model": "e5_logreg",
+        "augment": false,
+        "C": 4.0,
+        "val_f1_en": 0.559047619047619,
+        "val_f1_bn": 0.6166666666666666,
+        "val_macro_f1": 0.5878571428571429
+      },
+      {
+        "model": "e5_logreg",
+        "augment": false,
+        "C": 16.0,
+        "val_f1_en": 0.5517460317460318,
+        "val_f1_bn": 0.5666666666666667,
+        "val_macro_f1": 0.5592063492063493
+      },
+      {
+        "model": "tfidf_logreg",
+        "augment": true,
+        "val_f1_en": 0.3040151515151515,
+        "val_f1_bn": 0.0047619047619047615,
+        "val_macro_f1": 0.15438852813852813
+      },
+      {
+        "model": "e5_logreg",
+        "augment": true,
+        "C": 1.0,
+        "val_f1_en": 0.5736904761904762,
+        "val_f1_bn": 0.5666666666666667,
+        "val_macro_f1": 0.5701785714285714
+      },
+      {
+        "model": "e5_logreg",
+        "augment": true,
+        "C": 4.0,
+        "val_f1_en": 0.5910714285714286,
+        "val_f1_bn": 0.6166666666666666,
+        "val_macro_f1": 0.6038690476190476,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4125
+      },
+      {
+        "model": "e5_logreg",
+        "augment": true,
+        "C": 16.0,
+        "val_f1_en": 0.5799603174603174,
+        "val_f1_bn": 0.5666666666666667,
+        "val_macro_f1": 0.573313492063492
+      },
+      {
+        "model": "e5_zero_shot",
+        "val_f1_en": 0.5734432234432234,
+        "val_f1_bn": 0.42666666666666664,
+        "val_macro_f1": 0.500054945054945
+      },
+      {
+        "model": "e5_hybrid",
+        "augment": true,
+        "C": 4.0,
+        "weights": {
+          "en": 0.7,
+          "bn": 0.5
+        },
+        "val_f1_en": 0.699891774891775,
+        "val_f1_bn": 0.6333333333333333,
+        "val_macro_f1": 0.6666125541125542,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4
+      }
+    ],
+    "best": {
+      "tfidf_logreg": {
+        "model": "tfidf_logreg",
+        "augment": true,
+        "val_f1_en": 0.3040151515151515,
+        "val_f1_bn": 0.0047619047619047615,
+        "val_macro_f1": 0.15438852813852813
+      },
+      "e5_logreg": {
+        "model": "e5_logreg",
+        "augment": true,
+        "C": 4.0,
+        "val_f1_en": 0.5910714285714286,
+        "val_f1_bn": 0.6166666666666666,
+        "val_macro_f1": 0.6038690476190476,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4125
+      },
+      "e5_zero_shot": {
+        "model": "e5_zero_shot",
+        "val_f1_en": 0.5734432234432234,
+        "val_f1_bn": 0.42666666666666664,
+        "val_macro_f1": 0.500054945054945
+      },
+      "e5_hybrid": {
+        "model": "e5_hybrid",
+        "augment": true,
+        "C": 4.0,
+        "weights": {
+          "en": 0.7,
+          "bn": 0.5
+        },
+        "val_f1_en": 0.699891774891775,
+        "val_f1_bn": 0.6333333333333333,
+        "val_macro_f1": 0.6666125541125542,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4
+      }
+    }
+  },
+  "models": {
+    "tfidf_logreg": {
+      "config": {
+        "model": "tfidf_logreg",
+        "augment": true,
+        "val_f1_en": 0.3040151515151515,
+        "val_f1_bn": 0.0047619047619047615,
+        "val_macro_f1": 0.15438852813852813
+      },
+      "fit_seconds": 0.54,
+      "tests": {
+        "heldout_en": {
+          "n": 160,
+          "accuracy": 0.35,
+          "macro_f1": 0.335777085233607,
+          "top3_accuracy": 0.54375,
+          "ms_per_query": 0.14
+        },
+        "handwritten_en": {
+          "n": 40,
+          "accuracy": 0.7,
+          "macro_f1": 0.6685714285714285,
+          "top3_accuracy": 0.825,
+          "ms_per_query": 0.13
+        },
+        "handwritten_bn": {
+          "n": 60,
+          "accuracy": 0.05,
+          "macro_f1": 0.005084745762711865,
+          "top3_accuracy": 0.15,
+          "ms_per_query": 0.11
+        }
+      },
+      "selective": {
+        "heldout_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.35
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 0.9125,
+            "accuracy_when_routed": 0.3767123287671233
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.75,
+            "accuracy_when_routed": 0.39166666666666666
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.6,
+            "accuracy_when_routed": 0.4479166666666667
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.44375,
+            "accuracy_when_routed": 0.5492957746478874
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.375,
+            "accuracy_when_routed": 0.6
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.2125,
+            "accuracy_when_routed": 0.7647058823529411
+          }
+        ],
+        "handwritten_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.825,
+            "accuracy_when_routed": 0.8484848484848485
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.7,
+            "accuracy_when_routed": 0.8571428571428571
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.625,
+            "accuracy_when_routed": 0.92
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.6,
+            "accuracy_when_routed": 0.9166666666666666
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.55,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_bn": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.05
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.0,
+            "accuracy_when_routed": null
+          }
+        ]
+      }
+    },
+    "e5_logreg": {
+      "config": {
+        "model": "e5_logreg",
+        "augment": true,
+        "C": 4.0,
+        "val_f1_en": 0.5910714285714286,
+        "val_f1_bn": 0.6166666666666666,
+        "val_macro_f1": 0.6038690476190476,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4125
+      },
+      "fit_seconds": 9.79,
+      "tests": {
+        "heldout_en": {
+          "n": 160,
+          "accuracy": 0.4375,
+          "macro_f1": 0.4047684078022953,
+          "top3_accuracy": 0.73125,
+          "ms_per_query": 6.47
+        },
+        "handwritten_en": {
+          "n": 40,
+          "accuracy": 0.75,
+          "macro_f1": 0.735,
+          "top3_accuracy": 0.925,
+          "ms_per_query": 6.43
+        },
+        "handwritten_bn": {
+          "n": 60,
+          "accuracy": 0.7333333333333333,
+          "macro_f1": 0.7091269841269842,
+          "top3_accuracy": 0.9,
+          "ms_per_query": 5.89
+        }
+      },
+      "selective": {
+        "heldout_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.4375
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 0.96875,
+            "accuracy_when_routed": 0.45161290322580644
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.6625,
+            "accuracy_when_routed": 0.5849056603773585
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.3625,
+            "accuracy_when_routed": 0.7931034482758621
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.23125,
+            "accuracy_when_routed": 0.8918918918918919
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.15,
+            "accuracy_when_routed": 0.9583333333333334
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.075,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.75
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.75
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.85,
+            "accuracy_when_routed": 0.8235294117647058
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.7,
+            "accuracy_when_routed": 0.9285714285714286
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.525,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.45,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.35,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_bn": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7333333333333333
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7333333333333333
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.8,
+            "accuracy_when_routed": 0.8333333333333334
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.6666666666666666,
+            "accuracy_when_routed": 0.9
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.5,
+            "accuracy_when_routed": 0.9666666666666667
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.43333333333333335,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.2833333333333333,
+            "accuracy_when_routed": 1.0
+          }
+        ]
+      }
+    },
+    "e5_zero_shot": {
+      "config": {
+        "model": "e5_zero_shot",
+        "val_f1_en": 0.5734432234432234,
+        "val_f1_bn": 0.42666666666666664,
+        "val_macro_f1": 0.500054945054945
+      },
+      "fit_seconds": 0.19,
+      "tests": {
+        "heldout_en": {
+          "n": 160,
+          "accuracy": 0.58125,
+          "macro_f1": 0.610504995822317,
+          "top3_accuracy": 0.8125,
+          "ms_per_query": 6.66
+        },
+        "handwritten_en": {
+          "n": 40,
+          "accuracy": 0.575,
+          "macro_f1": 0.5812637362637363,
+          "top3_accuracy": 0.825,
+          "ms_per_query": 6.33
+        },
+        "handwritten_bn": {
+          "n": 60,
+          "accuracy": 0.4666666666666667,
+          "macro_f1": 0.48583333333333334,
+          "top3_accuracy": 0.7,
+          "ms_per_query": 5.82
+        }
+      },
+      "selective": {
+        "heldout_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.58125
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.58125
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.83125,
+            "accuracy_when_routed": 0.6691729323308271
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.46875,
+            "accuracy_when_routed": 0.8133333333333334
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.3,
+            "accuracy_when_routed": 0.8958333333333334
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.20625,
+            "accuracy_when_routed": 0.9393939393939394
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.0625,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.575
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.575
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.825,
+            "accuracy_when_routed": 0.6666666666666666
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.625,
+            "accuracy_when_routed": 0.8
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.525,
+            "accuracy_when_routed": 0.9047619047619048
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.475,
+            "accuracy_when_routed": 0.8947368421052632
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.275,
+            "accuracy_when_routed": 0.9090909090909091
+          }
+        ],
+        "handwritten_bn": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.4666666666666667
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.4666666666666667
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.8666666666666667,
+            "accuracy_when_routed": 0.5384615384615384
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.65,
+            "accuracy_when_routed": 0.6153846153846154
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.4,
+            "accuracy_when_routed": 0.75
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.25,
+            "accuracy_when_routed": 0.9333333333333333
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.08333333333333333,
+            "accuracy_when_routed": 1.0
+          }
+        ]
+      }
+    },
+    "e5_hybrid": {
+      "config": {
+        "model": "e5_hybrid",
+        "augment": true,
+        "C": 4.0,
+        "weights": {
+          "en": 0.7,
+          "bn": 0.5
+        },
+        "val_f1_en": 0.699891774891775,
+        "val_f1_bn": 0.6333333333333333,
+        "val_macro_f1": 0.6666125541125542,
+        "threshold": 0.2,
+        "val_auto_routed_at_threshold": 0.4
+      },
+      "fit_seconds": 10.06,
+      "tests": {
+        "heldout_en": {
+          "n": 160,
+          "accuracy": 0.575,
+          "macro_f1": 0.5603397377476325,
+          "top3_accuracy": 0.83125,
+          "ms_per_query": 6.34
+        },
+        "handwritten_en": {
+          "n": 40,
+          "accuracy": 0.8,
+          "macro_f1": 0.795,
+          "top3_accuracy": 0.9,
+          "ms_per_query": 6.16
+        },
+        "handwritten_bn": {
+          "n": 60,
+          "accuracy": 0.7166666666666667,
+          "macro_f1": 0.7038690476190477,
+          "top3_accuracy": 0.8166666666666667,
+          "ms_per_query": 5.67
+        }
+      },
+      "selective": {
+        "heldout_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.575
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 0.96875,
+            "accuracy_when_routed": 0.5870967741935483
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.61875,
+            "accuracy_when_routed": 0.7676767676767676
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.375,
+            "accuracy_when_routed": 0.8833333333333333
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.225,
+            "accuracy_when_routed": 0.9166666666666666
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.11875,
+            "accuracy_when_routed": 0.9473684210526315
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.04375,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_en": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.8
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 0.975,
+            "accuracy_when_routed": 0.8205128205128205
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.875,
+            "accuracy_when_routed": 0.9142857142857143
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.625,
+            "accuracy_when_routed": 0.96
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.55,
+            "accuracy_when_routed": 0.9545454545454546
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.475,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.3,
+            "accuracy_when_routed": 1.0
+          }
+        ],
+        "handwritten_bn": [
+          {
+            "threshold": 0.0,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7166666666666667
+          },
+          {
+            "threshold": 0.1,
+            "auto_routed": 1.0,
+            "accuracy_when_routed": 0.7166666666666667
+          },
+          {
+            "threshold": 0.15,
+            "auto_routed": 0.7666666666666667,
+            "accuracy_when_routed": 0.8260869565217391
+          },
+          {
+            "threshold": 0.2,
+            "auto_routed": 0.5833333333333334,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.25,
+            "auto_routed": 0.45,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.3,
+            "auto_routed": 0.35,
+            "accuracy_when_routed": 1.0
+          },
+          {
+            "threshold": 0.4,
+            "auto_routed": 0.13333333333333333,
+            "accuracy_when_routed": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "served_model": "e5_hybrid",
+  "v1_leakage": {
+    "rows": 2580,
+    "labels": 129,
+    "label_name_in_query": 0.9224806201550387,
+    "random_split_accuracy": 1.0
+  },
+  "machine": "Windows AMD64, CPU only"
+}

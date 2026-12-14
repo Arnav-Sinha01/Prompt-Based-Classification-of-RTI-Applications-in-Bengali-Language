@@ -1,0 +1,7 @@
+*
+!requirements-base.txt
+!requirements.txt
+!rti_router/
+!artifacts/
+!api.py
+**/__pycache__

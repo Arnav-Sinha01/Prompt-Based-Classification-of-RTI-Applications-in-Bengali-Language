@@ -1,0 +1,24 @@
+[project]
+name = "rti-router"
+version = "2.0.0"
+description = "Route RTI applications written in English or Bengali to the right Indian central public authority."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+extend-exclude = ["legacy", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "PIE", "RUF100"]
+ignore = ["E501", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -p no:cacheprovider"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["rti_router", "api"]
+omit = ["rti_router/evaluate.py"]

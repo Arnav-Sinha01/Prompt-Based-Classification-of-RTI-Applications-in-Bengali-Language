@@ -1,18 +1,17 @@
-# RTI Router: routing Bengali and English RTI applications to the right ministry
+# RTI Router
 
 [![CI](https://github.com/Arnav-Sinha01/Prompt-Based-Classification-of-RTI-Applications-in-Bengali-Language/actions/workflows/ci.yml/badge.svg)](https://github.com/Arnav-Sinha01/Prompt-Based-Classification-of-RTI-Applications-in-Bengali-Language/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-3776ab)
-![Languages](https://img.shields.io/badge/input-Bengali%20%7C%20English-orange)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-India's Right to Information Act lets any citizen ask a public authority for information. The application has to
-reach the *right* authority, and misrouted applications cost weeks while they are transferred between offices.
-This project routes an application, written in **Bengali or English**, to one of the **20 central public
-authorities that receive the most RTI applications**. Together they got 76.3% of all 2.93 million central-government
-applications in 2016–2019 (`data/datafile.csv`).
+Routes Right to Information (RTI) applications, written in Bengali or English, to the government authority that should
+answer them.
 
-When it is unsure, it says so. Low-confidence applications are flagged for a human instead of being sent to the
-wrong office.
+Under India's RTI Act anyone can ask a public authority for information, but the application has to reach the right
+authority. One that goes to the wrong office gets transferred, and that can take weeks. This router covers the 20
+central public authorities that receive the most RTI applications. Between them they got 76.3% of the 2.93 million
+applications sent to the central government in 2016–2019 (`data/datafile.csv`).
+
+If the router isn't confident, it marks the application for a person to check instead of guessing.
 
 ```bash
 curl -s localhost:8000/v1/route -H 'content-type: application/json' -d '{"text": "বাতিল করা ট্রেনের টিকিটের টাকা এখনও ফেরত পাইনি।"}'
@@ -20,44 +19,52 @@ curl -s localhost:8000/v1/route -H 'content-type: application/json' -d '{"text":
  "needs_review":false,"alternatives":[{"label":"posts",...},{"label":"telecom",...}]}
 ```
 
+(The Bengali means "I still haven't got the refund for my cancelled train ticket.")
+
 ## Results
 
-All numbers come from `python -m rti_router.evaluate` ([full report](reports/eval.md)). Choices were made on validation
-data. The test sets were scored once, after selection.
+All numbers come from `python -m rti_router.evaluate` ([full report](reports/eval.md)). Models and settings were chosen
+on validation data, and the test sets were scored after that.
 
-| Model | Unseen templates + topics (EN, n=160) | Hand-written (EN, n=40) | Hand-written **Bengali** (n=60) | ms/query (CPU) |
+| Model | Unseen templates + topics (EN, n=160) | Hand-written (EN, n=40) | Hand-written Bengali (n=60) | ms/query (CPU) |
 |---|---:|---:|---:|---:|
 | TF-IDF + logistic regression | 35.0% | 70.0% | 5.0% (chance) | 0.1 |
-| multilingual-e5 + logistic regression | 43.8% | 75.0% | **73.3%** | 6.3 |
-| multilingual-e5 zero-shot (descriptions only) | **58.1%** | 57.5% | 46.7% | 6.3 |
-| **Hybrid, served** (classifier + zero-shot prior) | 57.5% | **80.0%** | 71.7% | 6.1 |
+| multilingual-e5 + logistic regression | 43.8% | 75.0% | 73.3% | 6.3 |
+| multilingual-e5 zero-shot (descriptions only) | 58.1% | 57.5% | 46.7% | 6.3 |
+| Hybrid (classifier + zero-shot prior), served | 57.5% | 80.0% | 71.7% | 6.1 |
 
-Accuracy shown; macro-F1 and top-3 accuracy are in the report. The served hybrid has 90% top-3 accuracy on hand-written
-English and 82% on Bengali.
+These are accuracies. Macro-F1 and top-3 accuracy are in the report; the served model gets the right authority in its
+top 3 for 90% of hand-written English and 82% of Bengali.
 
-What the numbers say:
+The router never saw a Bengali example in training and still gets 71–73% on hand-written Bengali. That works because
+multilingual-e5 puts Bengali and English text in the same embedding space. TF-IDF has no way to match across scripts,
+so it's at chance.
 
-- **Cross-lingual transfer works.** The router never saw a Bengali training example, yet reaches 71–73% on hand-written
-  Bengali, because a multilingual encoder puts both languages in one space. TF-IDF can't cross scripts and sits at chance.
-- **Classifier and prior fail differently.** The trained head knows the topics it saw. The zero-shot prior knows each
-  ministry's remit in general and wins on unseen topics. A per-language blend (weights chosen on validation) gets the
-  best hand-written English score and stays within two points of the best on Bengali.
-- **A confidence gate makes it safe to automate.** At the review threshold of 0.20 (chosen on validation to keep auto-routed
-  queries at least 90% correct), the router auto-routes **62% of hand-written English at 96.0% accuracy** and **58% of
-  Bengali at 100%**. The rest go to a person.
+The trained classifier and the zero-shot prior make different mistakes. The classifier knows the topics it was trained
+on, while the zero-shot prior only knows each authority's general remit, which helps on topics it hasn't seen. Blending
+them with a weight per language (chosen on validation) gives the best hand-written English score and is within two
+points of the best Bengali one.
 
-### Why v1's 100% was not real
+The confidence threshold is 0.20, the lowest value where the auto-routed validation queries were at least 90% correct.
+At that threshold it auto-routes 62% of hand-written English queries with 96.0% accuracy and 58% of Bengali queries
+with 100%. Everything else goes to a person.
 
-The first version of this project (mT5-small translate-then-classify, kept in [`legacy/`](legacy/)) trained on template
-queries in which **92.2% contained the organisation's own name**. On a random split, even TF-IDF scores 100%. v2
-rebuilds the data so that the test set cannot be passed by string matching:
+### Why v1 scored 100%
 
-- **Training:** 12 templates × 6 citizen-language topics per authority (1,440 queries). No query names its authority, and a unit test enforces this.
-- **Test:** 4 *other* templates × 2 *other* topics per authority, plus 40 English and 60 Bengali queries written by hand.
-- **Validation:** carved out of training the same way, plus 20 separate hand-written Bengali queries.
-  The Bengali validation set was added after the first test run showed that English-only selection chose a model weaker on Bengali.
+The first version (mT5-small, translate then classify, kept in [`legacy/`](legacy/)) was trained on template queries,
+and 92.2% of them contained the name of the organisation they were labelled with. On a random split even TF-IDF scores
+100%, so v1 was matching strings, not routing. For v2 I rebuilt the data so the test set can't be passed that way:
 
-## Architecture
+- Training: 12 templates × 6 everyday-language topics per authority (1,440 queries). No query names its authority, and
+  a unit test checks that.
+- Test: 4 different templates × 2 different topics per authority, plus 40 English and 60 Bengali queries written by
+  hand.
+- Validation: split from training the same way, plus 20 separate hand-written Bengali queries.
+
+The Bengali validation queries were added after my first test run. Choosing the model on English validation alone had
+picked one that was weaker on Bengali. So the test sets have been scored twice, and the table above is the second run.
+
+## How it works
 
 ```mermaid
 flowchart LR
@@ -75,50 +82,52 @@ flowchart LR
 
 | Path | What it is |
 |---|---|
-| `rti_router/labels.py` | The 20 authorities: official names, remits and citizen-language topics |
-| `rti_router/dataset.py` | Leak-free train / validation / test construction |
-| `rti_router/models.py` | TF-IDF, embedding, zero-shot and hybrid routers; save/load; top-k routing with a review gate |
-| `rti_router/evaluate.py` | Validation grid search, test scoring, latency, confidence-gate curves, v1 leakage audit |
+| `rti_router/labels.py` | The 20 authorities: official names, remits and everyday-language topics |
+| `rti_router/dataset.py` | Builds the train, validation and test sets without name leakage |
+| `rti_router/models.py` | TF-IDF, embedding, zero-shot and hybrid routers, saving and loading, top-k with the review flag |
+| `rti_router/evaluate.py` | Validation search, test scoring, latency, threshold curves, the v1 leakage check |
 | `api.py` | FastAPI service: `/v1/route`, `/v1/route/batch`, `/v1/authorities`, `/health` |
 | `app.py` | Streamlit demo |
-| `data/` | RTI receipt statistics, v1 data, generated splits and the hand-written test/validation sets |
-| `artifacts/` | The served classifier head (64 KB) and its metadata (threshold, weights, scores) |
-| `tests/` | 34 tests (89% coverage) using a fake encoder, so CI needs no model download |
+| `data/` | RTI statistics, the v1 data, generated splits and the hand-written test and validation queries |
+| `artifacts/` | The served classifier (64 KB) and its metadata (threshold, weights, scores) |
+| `tests/` | 34 tests (89% coverage) with a fake encoder, so CI doesn't download the model |
 
-## Run it
+## Running it
 
 ```bash
 python -m venv .venv && . .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
 
-uvicorn api:app --host 127.0.0.1 --port 8000      # API + OpenAPI docs at /docs
+uvicorn api:app --host 127.0.0.1 --port 8000      # API, docs at /docs
 pip install streamlit && streamlit run app.py     # demo UI
-python -m rti_router.evaluate                     # retrain + regenerate reports/ and artifacts/ (about 2 min on CPU)
+python -m rti_router.evaluate                     # retrain and regenerate reports/ and artifacts/ (about 2 min on CPU)
 ```
 
-Docker (the encoder is baked in, so the container serves offline):
+With Docker (the encoder is included in the image, so it works offline):
 
 ```bash
 docker build -t rti-router .
 docker run -p 127.0.0.1:8000:8000 rti-router
 ```
 
-API behaviour: `422` for empty text or text with no Bengali/English words, `413` over 2,000 characters or 64 texts per
-batch, `503` if the model artifact is missing. The model loads once, thread-safely, and `/health` reports whether it is loaded.
-Every response carries `x-request-id` and `x-process-time-ms`.
+The API returns `422` for empty text or text with no Bengali or English words, `413` for more than 2,000 characters or
+more than 64 texts in a batch, and `503` if the model file is missing. The model is loaded once, and `/health` says
+whether it's loaded. Every response has `x-request-id` and `x-process-time-ms` headers.
 
-Development: `pip install -r requirements-dev.txt && ruff check . && pytest --cov`. CI runs lint and tests on Python
-3.10 and 3.12, then builds the image and checks that the container routes a real Bengali query to Railways.
+For development: `pip install -r requirements-dev.txt && ruff check . && pytest --cov`. CI runs lint and tests on
+Python 3.10 and 3.12, then builds the image and checks that the container routes a Bengali query to Railways.
 
 ## Limitations
 
-- 20 central authorities only. State governments (about 37% of receipts) split by geography rather than topic and need a different design.
-- The test sets are small (260 queries) and the hand-written queries were authored for this project, so the scores are
-  indicative, not a production SLA. The confidence gate is what makes the output safe to act on.
-- Some topics genuinely span authorities (an Aadhaar-linked SIM, metro projects). Top-3 suggestions exist for those cases.
+- Only the 20 central authorities. State governments get about 37% of applications, but they're split by geography
+  rather than topic, so they'd need a different approach.
+- The test sets are small (260 queries) and the hand-written queries were written for this project, so treat the scores
+  as a rough guide. The review flag is what makes it reasonable to act on the output.
+- Some topics really do belong to more than one authority (a SIM card linked to Aadhaar, metro projects). That's what
+  the top-3 suggestions are for.
 
-## Tech stack
+## Stack
 
-Python · sentence-transformers (multilingual-e5-small) · scikit-learn · FastAPI · pydantic · Streamlit · pytest ·
-Ruff · Docker · GitHub Actions · (v1: Hugging Face Transformers, mT5)
+Python, sentence-transformers (multilingual-e5-small), scikit-learn, FastAPI, pydantic, Streamlit, pytest, Ruff,
+Docker, GitHub Actions. v1 used Hugging Face Transformers and mT5.

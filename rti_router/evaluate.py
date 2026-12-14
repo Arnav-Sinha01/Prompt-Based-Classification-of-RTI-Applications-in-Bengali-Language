@@ -234,7 +234,9 @@ def render(r: dict) -> str:
         f"Choices (augmentation, regularisation C, blend weight) were made on a validation split carved from training "
         f"({sel_info['fit_size']} fit queries; validation = {sel_info['val_size']['en']} English queries with unseen templates and topics "
         f"+ {sel_info['val_size']['bn']} hand-written Bengali queries kept apart from the Bengali test set). Score = mean of the two macro-F1s. "
-        "The test sets above were scored once, after selection.",
+        "The test sets above were scored after selection. They have been scored twice: the Bengali validation queries "
+        "were added after the first test run, when selecting on English validation alone had picked a model weaker "
+        "on Bengali.",
         "",
         "| Model | Chosen config | Val F1 (EN) | Val F1 (BN) |",
         "|---|---|---:|---:|",

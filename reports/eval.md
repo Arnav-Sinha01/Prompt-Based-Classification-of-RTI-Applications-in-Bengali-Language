@@ -13,7 +13,7 @@ Test sizes: Held-out templates and topics (EN) n=160, Hand-written queries (EN) 
 
 ## Model selection
 
-Choices (augmentation, regularisation C, blend weight) were made on a validation split carved from training (900 fit queries; validation = 60 English queries with unseen templates and topics + 20 hand-written Bengali queries kept apart from the Bengali test set). Score = mean of the two macro-F1s. The test sets above were scored once, after selection.
+Choices (augmentation, regularisation C, blend weight) were made on a validation split carved from training (900 fit queries; validation = 60 English queries with unseen templates and topics + 20 hand-written Bengali queries kept apart from the Bengali test set). Score = mean of the two macro-F1s. The test sets above were scored after selection. They have been scored twice: the Bengali validation queries were added after the first test run, when selecting on English validation alone had picked a model weaker on Bengali.
 
 | Model | Chosen config | Val F1 (EN) | Val F1 (BN) |
 |---|---|---:|---:|
